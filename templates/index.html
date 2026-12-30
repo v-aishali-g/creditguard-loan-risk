@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CreditGuard AI — Credit Risk Intelligence Platform</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-grad: radial-gradient(circle at 15% 0%, rgba(59, 130, 246, 0.18), transparent 45%),
+                 radial-gradient(circle at 85% 10%, rgba(16, 185, 129, 0.10), transparent 40%);
+      --card: rgba(17, 24, 39, 0.88);
+      --card-solid: #111827;
+      --inner: #0b1220;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.30);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --shadow: 0 20px 45px rgba(0, 0, 0, 0.42);
+    }
+
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --bg-grad: radial-gradient(circle at 15% 0%, rgba(59, 130, 246, 0.12), transparent 45%),
+                 radial-gradient(circle at 85% 10%, rgba(16, 185, 129, 0.08), transparent 40%);
+      --card: rgba(255, 255, 255, 0.94);
+      --card-solid: #ffffff;
+      --inner: #f8fafc;
+      --border: rgba(15, 23, 42, 0.10);
+      --border-strong: rgba(15, 23, 42, 0.20);
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.10);
+      --green: #16a34a;
+      --green-soft: rgba(22, 163, 74, 0.12);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+      --red: #dc2626;
+      --red-soft: rgba(220, 38, 38, 0.12);
+      --shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; font-family: "Inter", system-ui, -apple-system, sans-serif; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image: var(--bg-grad);
+      color: var(--text);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 22px 18px 56px; }
+
+    /* Top Navbar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 14px 20px;
+      margin-bottom: 22px;
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand-wrap { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 40px; height: 40px; border-radius: 11px;
+      background: linear-gradient(135deg, #3b82f6, #10b981);
+      display: grid; place-items: center;
+      color: #fff; font-weight: 800; font-size: 1.05rem;
+      box-shadow: 0 6px 18px rgba(59, 130, 246, 0.35);
+    }
+    .brand-title { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+    .brand-sub { font-size: 0.78rem; color: var(--muted); margin: 2px 0 0; }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .tabs {
+      display: flex;
+      background: var(--inner);
+      padding: 4px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35);
+    }
+
+    .theme-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--inner);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .theme-btn:hover { border-color: var(--accent); }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 0.75rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-val { font-size: 1.4rem; font-weight: 800; margin-top: 4px; letter-spacing: -0.02em; }
+    .kpi-note { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+
+    /* Tab Panes */
+    .tab-pane { display: none; animation: fadeIn 0.22s ease; }
+    .tab-pane.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Cards & Layout */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .card-head h2 { margin: 0; font-size: 1.02rem; font-weight: 700; }
+
+    /* Preset Pills */
+    .presets { display: flex; gap: 7px; flex-wrap: wrap; }
+    .preset {
+      border: 1px solid var(--border-strong);
+      background: var(--inner);
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .preset:hover { border-color: var(--accent); color: var(--accent); }
+    .preset.low { border-color: rgba(34, 197, 94, 0.35); }
+    .preset.mid { border-color: rgba(245, 158, 11, 0.35); }
+    .preset.high { border-color: rgba(239, 68, 68, 0.35); }
+
+    /* Form Controls */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--inner);
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .field input:focus, .field select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .live-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .mini-stat {
+      background: var(--inner);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+    }
+    .mini-stat span { display: block; color: var(--muted); font-size: 0.73rem; }
+    .mini-stat strong { font-size: 0.95rem; color: var(--accent); }
+
+    /* Sliders Box */
+    .policy-box {
+      margin: 16px 0 18px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--inner);
+      border: 1px solid var(--border);
+    }
+    .slider-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      margin-bottom: 6px;
+    }
+    .slider-row strong { color: var(--accent); font-size: 0.92rem; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .hints { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+
+    .cta-btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: #fff;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.30);
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    .cta-btn:hover { opacity: 0.94; }
+    .cta-btn:active { transform: scale(0.99); }
+    .cta-btn:disabled { opacity: 0.6; cursor: wait; }
+
+    .err {
+      display: none; margin-top: 12px; padding: 10px 12px;
+      border-radius: 9px; background: var(--red-soft); color: var(--red); font-size: 0.84rem;
+    }
+
+    /* Right Panel: Gauge & SHAP */
+    .sticky { position: sticky; top: 20px; }
+
+    .empty-box {
+      text-align: center;
+      padding: 52px 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+    .empty-ring {
+      width: 58px; height: 58px; margin: 0 auto 14px;
+      border-radius: 50%;
+      border: 2px dashed var(--border-strong);
+      display: grid; place-items: center;
+      color: var(--accent); font-weight: 800; font-size: 1.2rem;
+    }
+
+    #resultPanel { display: none; }
+
+    .badge-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .verdict {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 13px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 800; letter-spacing: 0.03em;
+    }
+    .verdict.approve { background: var(--green-soft); color: var(--green); border: 1px solid rgba(34, 197, 94, 0.35); }
+    .verdict.reject { background: var(--red-soft); color: var(--red); border: 1px solid rgba(239, 68, 68, 0.35); }
+    .tier-pill {
+      font-size: 0.76rem; font-weight: 700; padding: 5px 10px;
+      border-radius: 8px; background: var(--inner); border: 1px solid var(--border); color: var(--muted);
+    }
+
+    /* SVG Gauge */
+    .gauge-wrap { position: relative; text-align: center; margin: 12px 0 8px; }
+    .gauge-svg { width: 100%; max-width: 270px; height: auto; overflow: visible; }
+    .gauge-track { fill: none; stroke: var(--border-strong); stroke-width: 18; stroke-linecap: round; }
+    .gauge-arc {
+      fill: none; stroke: var(--green); stroke-width: 18; stroke-linecap: round;
+      stroke-dasharray: 314.16; stroke-dashoffset: 314.16;
+      transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.25s ease;
+    }
+    .gauge-cutoff { stroke: var(--text); stroke-width: 3.5; stroke-linecap: round; transition: all 0.2s ease; }
+    .gauge-pct { font-size: 2.15rem; font-weight: 800; fill: var(--text); letter-spacing: -0.03em; }
+    .gauge-sub { font-size: 0.72rem; fill: var(--muted); font-weight: 600; }
+
+    /* Expected Loss Box */
+    .loss-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 10px 0 18px;
+    }
+    .loss-box {
+      background: var(--inner);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .loss-box small { display: block; font-size: 0.72rem; color: var(--muted); }
+    .loss-box strong { font-size: 1.05rem; margin-top: 2px; display: block; }
+
+    /* SHAP Bars */
+    .subhead {
+      font-size: 0.84rem; font-weight: 700; margin: 16px 0 10px;
+      padding-top: 14px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .shap-list { display: flex; flex-direction: column; gap: 8px; }
+    .shap-item {
+      background: var(--inner);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+    .shap-top { display: flex; justify-content: space-between; font-size: 0.81rem; margin-bottom: 5px; }
+    .shap-name { font-weight: 600; }
+    .pos { color: var(--red); font-weight: 700; }
+    .neg { color: var(--green); font-weight: 700; }
+    .bar-bg { height: 6px; border-radius: 999px; background: var(--border); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.4s ease; }
+    .bar-fill.pos { background: var(--red); }
+    .bar-fill.neg { background: var(--green); }
+
+    /* Advice Box */
+    .advice-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+    .advice-box strong { display: block; margin-bottom: 4px; color: var(--accent); }
+
+    /* History Table */
+    .history-card { margin-top: 20px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    tr:hover td { background: var(--inner); }
+    .tag {
+      padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
+    }
+    .tag.approve { background: var(--green-soft); color: var(--green); }
+    .tag.reject { background: var(--red-soft); color: var(--red); }
+
+    /* Analytics Tab */
+    .analytics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .cm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .cm-cell {
+      padding: 16px; border-radius: 12px; background: var(--inner);
+      border: 1px solid var(--border); text-align: center;
+    }
+    .cm-cell .num { font-size: 1.55rem; font-weight: 800; }
+    .cm-cell .lbl { font-size: 0.76rem; color: var(--muted); margin-top: 4px; }
+    .cm-good { border-color: rgba(34, 197, 94, 0.35); }
+    .cm-warn { border-color: rgba(245, 158, 11, 0.35); }
+    .cm-bad { border-color: rgba(239, 68, 68, 0.35); }
+
+    .fair-row { margin-bottom: 14px; }
+    .fair-head { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 5px; }
+    .fair-bars { display: flex; flex-direction: column; gap: 4px; }
+    .fbar { height: 8px; border-radius: 999px; }
+
+    /* API Inspector Tab */
+    pre {
+      background: var(--inner);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      overflow-x: auto;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--text);
+      margin: 0;
+    }
+    .copy-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--inner);
+      color: var(--text);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    @media (max-width: 920px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .main-grid, .analytics-grid { grid-template-columns: 1fr; }
+      .sticky { position: static; }
+    }
+    @media (max-width: 560px) {
+      .form-grid, .live-strip, .loss-grid { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Navigation -->
+    <div class="topbar">
+      <div class="brand-wrap">
+        <div class="logo">CG</div>
+        <div>
+          <h1 class="brand-title">CreditGuard AI</h1>
+          <p class="brand-sub">Loan Default Risk Engine &middot; XGBoost + SHAP + Business Cost Optimization</p>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchTab('predictor', this)">Live Predictor</button>
+          <button class="tab-btn" onclick="switchTab('analytics', this)">Model &amp; Fairness</button>
+          <button class="tab-btn" onclick="switchTab('api', this)">API Inspector</button>
+        </div>
+        <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">Dark Mode</button>
+      </div>
+    </div>
+
+    <!-- Top Model KPI Strip -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Test ROC-AUC</div>
+        <div class="kpi-val" style="color: var(--accent);">0.956</div>
+        <div class="kpi-note">Tuned XGBoost on 6,482 unseen loans</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Test PR-AUC</div>
+        <div class="kpi-val" style="color: var(--green);">0.917</div>
+        <div class="kpi-note">Imbalance-proof minority class score</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Defaulter Recall</div>
+        <div class="kpi-val">84.8%</div>
+        <div class="kpi-note">At cost-balanced 20% cutoff</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Bank Loss Saved</div>
+        <div class="kpi-val" style="color: var(--amber);">-15.1%</div>
+        <div class="kpi-note">20% cutoff vs default 50% (5:1 cost)</div>
+      </div>
+    </div>
+
+    <!-- TAB 1: LIVE PREDICTOR -->
+    <div id="tab-predictor" class="tab-pane active">
+      <div class="main-grid">
+        <!-- Input Card -->
+        <div class="card">
+          <div class="card-head">
+            <h2>Applicant Profile</h2>
+            <div class="presets">
+              <button type="button" class="preset low" onclick="applyPreset('low')">Low Risk</button>
+              <button type="button" class="preset mid" onclick="applyPreset('mid')">Borderline</button>
+              <button type="button" class="preset high" onclick="applyPreset('high')">High Risk</button>
+            </div>
+          </div>
+
+          <form id="loanForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="person_age">Age (years)</label>
+                <input type="number" id="person_age" value="28" min="18" max="90" required />
+              </div>
+              <div class="field">
+                <label for="person_income">Annual Income ($)</label>
+                <input type="number" id="person_income" value="50000" min="1000" step="1000" required />
+              </div>
+              <div class="field">
+                <label for="person_home_ownership">Home Ownership</label>
+                <select id="person_home_ownership">
+                  <option>RENT</option>
+                  <option>MORTGAGE</option>
+                  <option>OWN</option>
+                  <option>OTHER</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="person_emp_length">Employment Length (years)</label>
+                <input type="number" id="person_emp_length" value="3" min="0" max="45" step="0.5" required />
+              </div>
+              <div class="field">
+                <label for="loan_amnt">Loan Amount ($)</label>
+                <input type="number" id="loan_amnt" value="12000" min="500" step="500" required />
+              </div>
+              <div class="field">
+                <label for="loan_int_rate">Interest Rate (%)</label>
+                <input type="number" id="loan_int_rate" value="11.5" min="5" max="25" step="0.1" required />
+              </div>
+              <div class="field">
+                <label for="loan_intent">Loan Purpose</label>
+                <select id="loan_intent">
+                  <option>PERSONAL</option>
+                  <option>EDUCATION</option>
+                  <option>MEDICAL</option>
+                  <option>VENTURE</option>
+                  <option>HOMEIMPROVEMENT</option>
+                  <option>DEBTCONSOLIDATION</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="loan_grade">Loan Grade (A = Safest, G = Riskiest)</label>
+                <select id="loan_grade">
+                  <option>A</option><option>B</option><option selected>C</option>
+                  <option>D</option><option>E</option><option>F</option><option>G</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="cb_person_default_on_file">Past Default History?</label>
+                <select id="cb_person_default_on_file">
+                  <option value="N">No (N)</option>
+                  <option value="Y">Yes (Y)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="cb_person_cred_hist_length">Credit History Length (years)</label>
+                <input type="number" id="cb_person_cred_hist_length" value="4" min="1" max="35" required />
+              </div>
+            </div>
+
+            <div class="live-strip">
+              <div class="mini-stat">
+                <span>Loan-to-Income Ratio (LTI)</span>
+                <strong id="liveLti">0.24 (24%)</strong>
+              </div>
+              <div class="mini-stat">
+                <span>Est. Annual Interest Cost</span>
+                <strong id="liveInt">$1,380 / yr</strong>
+              </div>
+            </div>
+
+            <div class="policy-box">
+              <div class="slider-row">
+                <span>Bank Risk Cutoff Threshold</span>
+                <strong><span id="threshVal">20</span>%</strong>
+              </div>
+              <input type="range" id="threshold" min="0.10" max="0.70" step="0.05" value="0.20" />
+              <div class="hints">
+                <span>10% Strict</span>
+                <span>20% Cost-Optimal</span>
+                <span>70% Growth</span>
+              </div>
+            </div>
+
+            <button type="submit" class="cta-btn" id="submitBtn">Run Credit Risk Assessment</button>
+            <div class="err" id="errorBox"></div>
+          </form>
+        </div>
+
+        <!-- Output Card -->
+        <div class="card sticky">
+          <div class="card-head">
+            <h2>Live Decision &amp; Explainability</h2>
+          </div>
+
+          <div class="empty-box" id="emptyState">
+            <div class="empty-ring">AI</div>
+            Fill in applicant details or click <strong>Low Risk / Borderline / High Risk</strong> to run real-time XGBoost scoring and SHAP explainability.
+          </div>
+
+          <div id="resultPanel">
+            <div class="badge-row">
+              <span class="verdict" id="verdictBadge"></span>
+              <span class="tier-pill" id="riskTier"></span>
+            </div>
+
+            <!-- Animated Semi-Circle Gauge -->
+            <div class="gauge-wrap">
+              <svg class="gauge-svg" viewBox="0 0 260 155">
+                <path class="gauge-track" d="M 30 130 A 100 100 0 0 1 230 130" />
+                <path class="gauge-arc" id="gaugeArc" d="M 30 130 A 100 100 0 0 1 230 130" />
+                <line class="gauge-cutoff" id="cutoffTick" x1="130" y1="18" x2="130" y2="42" />
+                <text x="130" y="108" text-anchor="middle" class="gauge-pct" id="gaugePct">0.0%</text>
+                <text x="130" y="128" text-anchor="middle" class="gauge-sub" id="gaugeSub">Default Probability · Cutoff 20%</text>
+                <text x="26" y="149" text-anchor="middle" class="gauge-sub">0%</text>
+                <text x="234" y="149" text-anchor="middle" class="gauge-sub">100%</text>
+              </svg>
+            </div>
+
+            <!-- Expected Loss (PD x LGD x EAD) -->
+            <div class="loss-grid">
+              <div class="loss-box">
+                <small>Expected Loss (LGD = 60%)</small>
+                <strong id="expLoss">$0</strong>
+              </div>
+              <div class="loss-box">
+                <small>Decision Margin vs Cutoff</small>
+                <strong id="marginVal">—</strong>
+              </div>
+            </div>
+
+            <div class="subhead">
+              <span>Top 5 SHAP Risk Drivers</span>
+              <span style="font-size: 0.72rem; color: var(--muted);">Log-odds impact</span>
+            </div>
+            <div class="shap-list" id="shapList"></div>
+
+            <div class="advice-box" id="adviceBox"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Session History Table -->
+      <div class="card history-card" id="historyCard" style="display: none;">
+        <div class="card-head">
+          <h2>Session Assessment History (Compare Applicants)</h2>
+          <button type="button" class="copy-btn" onclick="clearHistory()">Clear Log</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Profile</th>
+                <th>Loan / Income</th>
+                <th>Grade</th>
+                <th>Risk %</th>
+                <th>Exp. Loss</th>
+                <th>Verdict</th>
+              </tr>
+            </thead>
+            <tbody id="historyBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: MODEL & FAIRNESS ANALYTICS -->
+    <div id="tab-analytics" class="tab-pane">
+      <div class="analytics-grid">
+        <!-- Model Comparison -->
+        <div class="card">
+          <div class="card-head">
+            <h2>5-Fold CV Model &amp; Imbalance Comparison</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Model / Strategy</th>
+                  <th>Recall</th>
+                  <th>Prec</th>
+                  <th>ROC-AUC</th>
+                  <th>PR-AUC</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>LogReg + Class Weights</td><td>0.775</td><td>0.550</td><td>0.870</td><td>0.719</td>
+                </tr>
+                <tr>
+                  <td>Random Forest (Default)</td><td>0.717</td><td>0.964</td><td>0.930</td><td>0.881</td>
+                </tr>
+                <tr>
+                  <td>XGBoost + SMOTE</td><td>0.722</td><td>0.957</td><td>0.932</td><td>0.882</td>
+                </tr>
+                <tr>
+                  <td>XGBoost + Class Weights</td><td>0.790</td><td>0.799</td><td>0.944</td><td>0.896</td>
+                </tr>
+                <tr>
+                  <td><strong>XGBoost (Default)</strong></td><td>0.720</td><td>0.968</td><td>0.944</td><td><strong>0.897</strong></td>
+                </tr>
+                <tr style="background: var(--accent-soft);">
+                  <td><strong>Tuned XGBoost (Final Test)</strong></td><td><strong>0.848</strong></td><td>0.754</td><td><strong>0.956</strong></td><td><strong>0.917</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size: 0.8rem; color: var(--muted); margin: 12px 0 0;">
+            Insight: Synthetic oversampling (SMOTE) introduced tabular noise and underperformed native XGBoost. Tuning the probability cutoff outperformed resampling.
+          </p>
+        </div>
+
+        <!-- Cost vs Threshold Curve -->
+        <div class="card">
+          <div class="card-head">
+            <h2>Business Cost Optimization (5&times;FN + 1&times;FP)</h2>
+          </div>
+          <svg id="costChart" viewBox="0 0 420 205" style="width: 100%; height: auto;"></svg>
+          <p style="font-size: 0.8rem; color: var(--muted); margin: 10px 0 0;">
+            Lowering the cutoff from <strong>0.50</strong> (cost 8,079) to <strong>0.20</strong> (cost 6,859) cuts expected financial loss by 15.1% while avoiding 1,197 unnecessary good-customer rejections compared to 0.15.
+          </p>
+        </div>
+
+        <!-- Confusion Matrix -->
+        <div class="card">
+          <div class="card-head">
+            <h2>Final Holdout Test Confusion Matrix (t = 0.20)</h2>
+          </div>
+          <div class="cm-grid">
+            <div class="cm-cell cm-good">
+              <div class="num" style="color: var(--green);">4,671</div>
+              <div class="lbl">True Negatives (Good Approved)</div>
+            </div>
+            <div class="cm-cell cm-warn">
+              <div class="num" style="color: var(--amber);">393</div>
+              <div class="lbl">False Positives (Good Rejected)</div>
+            </div>
+            <div class="cm-cell cm-bad">
+              <div class="num" style="color: var(--red);">215</div>
+              <div class="lbl">False Negatives (Missed Defaults)</div>
+            </div>
+            <div class="cm-cell cm-good">
+              <div class="num" style="color: var(--accent);">1,203</div>
+              <div class="lbl">True Positives (Defaults Caught)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Age Fairness Audit -->
+        <div class="card">
+          <div class="card-head">
+            <h2>Fairness Audit by Age Group (Holdout Set)</h2>
+          </div>
+          <div id="fairnessBars"></div>
+          <p style="font-size: 0.8rem; color: var(--muted); margin: 10px 0 0;">
+            Blue = Actual Default Rate &middot; Amber = Model Rejection Rate. Model rejection rates track true default risk closely across all age brackets (+2.3% to +3.7% consistent buffer), indicating no severe age bias.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: API INSPECTOR -->
+    <div id="tab-api" class="tab-pane">
+      <div class="analytics-grid">
+        <div class="card">
+          <div class="card-head">
+            <h2>POST /predict &middot; Request Payload</h2>
+            <button type="button" class="copy-btn" onclick="copyText('curlBox')">Copy cURL</button>
+          </div>
+          <pre id="reqJson">Run any prediction in the Live Predictor tab to inspect the live JSON payload.</pre>
+          <div class="subhead"><span>cURL Command</span></div>
+          <pre id="curlBox">curl -X POST http://127.0.0.1:5000/predict -H "Content-Type: application/json" -d '{...}'</pre>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>JSON Response (Model + SHAP)</h2>
+            <button type="button" class="copy-btn" onclick="copyText('resJson')">Copy JSON</button>
+          </div>
+          <pre id="resJson">{ "status": "Waiting for prediction..." }</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let lastState = null;
+    const historyLog = [];
+
+    const slider = document.getElementById("threshold");
+    const threshVal = document.getElementById("threshVal");
+    const incomeEl = document.getElementById("person_income");
+    const loanEl = document.getElementById("loan_amnt");
+    const rateEl = document.getElementById("loan_int_rate");
+    const submitBtn = document.getElementById("submitBtn");
+    const errorBox = document.getElementById("errorBox");
+
+    const PRESETS = {
+      low: {
+        person_age: 34, person_income: 92000, person_home_ownership: "OWN",
+        person_emp_length: 8, loan_amnt: 8000, loan_int_rate: 7.5,
+        loan_intent: "EDUCATION", loan_grade: "A",
+        cb_person_default_on_file: "N", cb_person_cred_hist_length: 10
+      },
+      mid: {
+        person_age: 26, person_income: 48000, person_home_ownership: "RENT",
+        person_emp_length: 2.5, loan_amnt: 13000, loan_int_rate: 12.8,
+        loan_intent: "DEBTCONSOLIDATION", loan_grade: "C",
+        cb_person_default_on_file: "N", cb_person_cred_hist_length: 4
+      },
+      high: {
+        person_age: 23, person_income: 28000, person_home_ownership: "RENT",
+        person_emp_length: 1, loan_amnt: 15000, loan_int_rate: 17.5,
+        loan_intent: "MEDICAL", loan_grade: "E",
+        cb_person_default_on_file: "Y", cb_person_cred_hist_length: 2
+      }
+    };
+
+    function switchTab(id, btn) {
+      document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + id).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    function toggleTheme() {
+      const root = document.documentElement;
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      document.getElementById("themeBtn").textContent = next === "dark" ? "Light Mode" : "Dark Mode";
+    }
+
+    function formatFeatureName(raw) {
+      const map = {
+        person_age: "Applicant Age",
+        person_income: "Annual Income",
+        person_emp_length: "Employment Length",
+        loan_amnt: "Loan Amount",
+        loan_int_rate: "Interest Rate",
+        loan_percent_income: "Loan-to-Income Ratio",
+        cb_person_cred_hist_length: "Credit History Length"
+      };
+      if (map[raw]) return map[raw];
+      if (raw.startsWith("person_home_ownership_")) return "Home: " + raw.replace("person_home_ownership_", "");
+      if (raw.startsWith("loan_grade_")) return "Loan Grade: " + raw.replace("loan_grade_", "");
+      if (raw.startsWith("loan_intent_")) return "Purpose: " + raw.replace("loan_intent_", "");
+      if (raw.startsWith("cb_person_default_on_file_")) return "Past Default: " + raw.replace("cb_person_default_on_file_", "");
+      return raw;
+    }
+
+    function updateLiveCalc() {
+      const inc = parseFloat(incomeEl.value);
+      const loan = parseFloat(loanEl.value);
+      const rate = parseFloat(rateEl.value);
+      if (inc > 0 && loan >= 0) {
+        const ratio = loan / inc;
+        document.getElementById("liveLti").textContent = `${ratio.toFixed(2)} (${Math.round(ratio * 100)}%)`;
+      }
+      if (loan >= 0 && rate >= 0) {
+        const interest = Math.round(loan * (rate / 100));
+        document.getElementById("liveInt").textContent = `$${interest.toLocaleString()} / yr`;
+      }
+    }
+
+    function renderGauge(prob, threshold) {
+      const arc = document.getElementById("gaugeArc");
+      const totalLen = 314.16;
+      const clamped = Math.min(Math.max(prob, 0), 1);
+      arc.style.strokeDashoffset = (totalLen * (1 - clamped)).toFixed(2);
+
+      const isRisky = prob >= threshold;
+      arc.style.stroke = isRisky ? "var(--red)" : (prob >= threshold * 0.7 ? "var(--amber)" : "var(--green)");
+
+      // Position cutoff tick along semicircle
+      const angle = Math.PI * (1 - threshold);
+      const x1 = 130 + 86 * Math.cos(angle);
+      const y1 = 130 - 86 * Math.sin(angle);
+      const x2 = 130 + 114 * Math.cos(angle);
+      const y2 = 130 - 114 * Math.sin(angle);
+      const tick = document.getElementById("cutoffTick");
+      tick.setAttribute("x1", x1.toFixed(1));
+      tick.setAttribute("y1", y1.toFixed(1));
+      tick.setAttribute("x2", x2.toFixed(1));
+      tick.setAttribute("y2", y2.toFixed(1));
+
+      document.getElementById("gaugePct").textContent = `${(prob * 100).toFixed(1)}%`;
+      document.getElementById("gaugeSub").textContent = `Default Risk · Bank Cutoff ${Math.round(threshold * 100)}%`;
+    }
+
+    function updateDecisionUI() {
+      if (!lastState) return;
+      const { prob, loanAmnt, reasons } = lastState;
+      const t = parseFloat(slider.value);
+      const isRisky = prob >= t;
+
+      const badge = document.getElementById("verdictBadge");
+      badge.textContent = isRisky ? "REJECT · HIGH RISK" : "APPROVE · LOW RISK";
+      badge.className = "verdict " + (isRisky ? "reject" : "approve");
+
+      const tier = prob < 0.12 ? "Tier A · Prime" : prob < 0.25 ? "Tier B · Standard" : prob < 0.50 ? "Tier C · Subprime" : "Tier D · High Risk";
+      document.getElementById("riskTier").textContent = tier;
+
+      renderGauge(prob, t);
+
+      const expLoss = Math.round(prob * 0.60 * loanAmnt);
+      document.getElementById("expLoss").textContent = `$${expLoss.toLocaleString()}`;
+
+      const diff = (prob - t) * 100;
+      const marginEl = document.getElementById("marginVal");
+      marginEl.textContent = diff >= 0 ? `+${diff.toFixed(1)}% above cutoff` : `${Math.abs(diff).toFixed(1)}% below cutoff`;
+      marginEl.style.color = diff >= 0 ? "var(--red)" : "var(--green)";
+
+      // Actionable Advice
+      const advice = document.getElementById("adviceBox");
+      const topRisk = reasons.filter(r => r.impact > 0).slice(0, 2).map(r => formatFeatureName(r.feature));
+      if (isRisky) {
+        advice.innerHTML = `<strong>Underwriting Recommendation</strong>Flagged primarily due to <b>${topRisk.join(" & ") || "overall risk profile"}</b>. Consider requesting a lower loan amount (target LTI &lt; 25%), higher down payment, or co-signer.`;
+      } else {
+        advice.innerHTML = `<strong>Underwriting Recommendation</strong>Applicant clears the <b>${Math.round(t * 100)}%</b> bank risk policy with an estimated expected loss of <b>$${expLoss.toLocaleString()}</b>. Eligible for standard approval.`;
+      }
+    }
+
+    function renderHistory() {
+      const card = document.getElementById("historyCard");
+      const body = document.getElementById("historyBody");
+      if (!historyLog.length) { card.style.display = "none"; return; }
+      card.style.display = "block";
+      body.innerHTML = historyLog.map((h, i) => `
+        <tr>
+          <td>${historyLog.length - i}</td>
+          <td>Age ${h.age} · ${h.home}</td>
+          <td>$${Number(h.loan).toLocaleString()} / $${Number(h.income).toLocaleString()}</td>
+          <td>${h.grade}</td>
+          <td><strong>${(h.prob * 100).toFixed(1)}%</strong></td>
+          <td>$${h.expLoss.toLocaleString()}</td>
+          <td><span class="tag ${h.decision === 'APPROVE' ? 'approve' : 'reject'}">${h.decision}</span></td>
+        </tr>
+      `).join("");
+    }
+
+    function clearHistory() { historyLog.length = 0; renderHistory(); }
+
+    function applyPreset(key) {
+      const p = PRESETS[key];
+      Object.keys(p).forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = p[id];
+      });
+      updateLiveCalc();
+      document.getElementById("loanForm").dispatchEvent(new Event("submit"));
+    }
+
+    function copyText(id) {
+      navigator.clipboard.writeText(document.getElementById(id).textContent);
+    }
+
+    [incomeEl, loanEl, rateEl].forEach(el => el.addEventListener("input", updateLiveCalc));
+
+    slider.addEventListener("input", () => {
+      threshVal.textContent = Math.round(parseFloat(slider.value) * 100);
+      updateDecisionUI();
+    });
+
+    document.getElementById("loanForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errorBox.style.display = "none";
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Scoring Applicant...";
+
+      const payload = {
+        person_age: document.getElementById("person_age").value,
+        person_income: incomeEl.value,
+        person_home_ownership: document.getElementById("person_home_ownership").value,
+        person_emp_length: document.getElementById("person_emp_length").value,
+        loan_amnt: loanEl.value,
+        loan_int_rate: rateEl.value,
+        loan_intent: document.getElementById("loan_intent").value,
+        loan_grade: document.getElementById("loan_grade").value,
+        cb_person_default_on_file: document.getElementById("cb_person_default_on_file").value,
+        cb_person_cred_hist_length: document.getElementById("cb_person_cred_hist_length").value,
+        threshold: slider.value
+      };
+
+      try {
+        const res = await fetch("/predict", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Prediction error");
+
+        document.getElementById("emptyState").style.display = "none";
+        document.getElementById("resultPanel").style.display = "block";
+
+        lastState = {
+          prob: data.probability,
+          loanAmnt: parseFloat(payload.loan_amnt),
+          reasons: data.reasons
+        };
+        updateDecisionUI();
+
+        // Render SHAP bars
+        const maxAbs = Math.max(...data.reasons.map(r => Math.abs(r.impact)), 0.01);
+        document.getElementById("shapList").innerHTML = data.reasons.map(r => {
+          const isPos = r.impact > 0;
+          const cls = isPos ? "pos" : "neg";
+          const pct = Math.max((Math.abs(r.impact) / maxAbs) * 100, 8);
+          return `
+            <div class="shap-item">
+              <div class="shap-top">
+                <span class="shap-name">${formatFeatureName(r.feature)}</span>
+                <span class="${cls}">${isPos ? "+" : ""}${r.impact}</span>
+              </div>
+              <div class="bar-bg"><div class="bar-fill ${cls}" style="width:${pct.toFixed(0)}%"></div></div>
+            </div>
+          `;
+        }).join("");
+
+        // Update History
+        historyLog.unshift({
+          age: payload.person_age,
+          home: payload.person_home_ownership,
+          loan: payload.loan_amnt,
+          income: payload.person_income,
+          grade: payload.loan_grade,
+          prob: data.probability,
+          expLoss: Math.round(data.probability * 0.60 * parseFloat(payload.loan_amnt)),
+          decision: data.decision
+        });
+        if (historyLog.length > 8) historyLog.pop();
+        renderHistory();
+
+        // Update API Inspector
+        document.getElementById("reqJson").textContent = JSON.stringify(payload, null, 2);
+        document.getElementById("resJson").textContent = JSON.stringify(data, null, 2);
+        document.getElementById("curlBox").textContent =
+          `curl -X POST ${window.location.origin}/predict \\\n  -H "Content-Type: application/json" \\\n  -d '${JSON.stringify(payload)}'`;
+      } catch (err) {
+        errorBox.textContent = err.message;
+        errorBox.style.display = "block";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Run Credit Risk Assessment";
+      }
+    });
+
+    // Build Analytics Charts (Using exact real experiment results)
+    function initAnalyticsCharts() {
+      const pts = [
+        { t: "0.15", c: 6816 }, { t: "0.20", c: 6859 }, { t: "0.25", c: 7132 },
+        { t: "0.30", c: 7297 }, { t: "0.35", c: 7525 }, { t: "0.40", c: 7686 }, { t: "0.50", c: 8079 }
+      ];
+      const svg = document.getElementById("costChart");
+      const minC = 6600, maxC = 8250;
+      const coords = pts.map((p, i) => ({
+        x: 42 + i * 58,
+        y: 165 - ((p.c - minC) / (maxC - minC)) * 135,
+        ...p
+      }));
+      const pathD = coords.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x} ${p.y}`).join(" ");
+      svg.innerHTML = `
+        <line x1="36" y1="168" x2="404" y2="168" stroke="var(--border-strong)" />
+        <path d="${pathD}" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        ${coords.map(p => `
+          <circle cx="${p.x}" cy="${p.y}" r="${p.t === '0.20' ? 6 : 4.5}" fill="${p.t === '0.20' ? 'var(--green)' : 'var(--accent)'}" />
+          <text x="${p.x}" y="${p.y - 10}" text-anchor="middle" fill="var(--text)" font-size="10" font-weight="700">${p.c}</text>
+          <text x="${p.x}" y="188" text-anchor="middle" fill="var(--muted)" font-size="11">${p.t}</text>
+        `).join("")}
+      `;
+
+      const fairness = [
+        { grp: "Age 18–25 (n=3,025)", actual: 22.7, reject: 25.6 },
+        { grp: "Age 26–35 (n=2,726)", actual: 21.8, reject: 24.1 },
+        { grp: "Age 36+ (n=731)", actual: 18.7, reject: 22.4 }
+      ];
+      document.getElementById("fairnessBars").innerHTML = fairness.map(f => `
+        <div class="fair-row">
+          <div class="fair-head">
+            <strong>${f.grp}</strong>
+            <span style="color:var(--muted);">Actual ${f.actual}% vs Reject ${f.reject}%</span>
+          </div>
+          <div class="fair-bars">
+            <div class="bar-bg"><div class="fbar" style="width:${f.actual * 2.5}%; background:var(--accent);"></div></div>
+            <div class="bar-bg"><div class="fbar" style="width:${f.reject * 2.5}%; background:var(--amber);"></div></div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    updateLiveCalc();
+    initAnalyticsCharts();
+  </script>
+</body>
+</html>
