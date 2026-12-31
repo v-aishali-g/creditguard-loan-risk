@@ -6,3 +6,4 @@ xgboost==3.5.0
 shap==0.54.1
 joblib==1.5.3
 gunicorn
+pyarrow
