@@ -2,7 +2,7 @@
 
 An end-to-end machine learning web application for credit risk underwriting. Built with a tuned **XGBoost** pipeline, **SHAP** explainability, asymmetric business-cost threshold optimization, and a **Flask** REST API + interactive FinTech dashboard.
 
-**Live Demo:** [https://creditguard-ai-ujc0.onrender.com](https://creditguard-ai-ujc0.onrender.com)  
+**Live Demo:** https://creditguard-ai-ujc0.onrender.com  
 *(Hosted on Render Free Tier — initial load may take 30–50 seconds after inactivity.)*
 
 ---
@@ -43,3 +43,22 @@ An end-to-end machine learning web application for credit risk underwriting. Bui
 ├── templates/index.html       # Interactive Light/Dark FinTech dashboard
 ├── loan_default_model.joblib  # Serialized end-to-end pipeline
 └── requirements.txt           # Pinned production dependencies
+```
+
+---
+
+## Tech Stack
+- **ML & Explainability:** Python, Scikit-learn, XGBoost, SHAP, Pandas, NumPy, Joblib
+- **Backend & Deployment:** Flask, Gunicorn, Render
+- **Frontend:** HTML5, CSS3, Vanilla JavaScript, SVG Gauges & Charts
+
+---
+
+## Run Locally
+```bash
+git clone [https://github.com/v-aishali-g/creditguard-loan-risk.git](https://github.com/v-aishali-g/creditguard-loan-risk.git)
+cd creditguard-loan-risk
+pip install -r requirements.txt
+python app.py
+```
+Open `http://127.0.0.1:5000` in your browser.
